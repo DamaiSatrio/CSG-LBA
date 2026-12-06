@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Materi pembelajaran Context-Sensitive Grammar dan Linear Bounded Automata.">
+<title>Context-Sensitive Grammar & LBA</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--text:#edf2ff;--muted:#a9b5cc;--accent:#79a9ff;--accent2:#8de0c1;--line:#2a3854;--code:#0a1222}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2b4a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:64px 22px 48px;text-align:center;border-bottom:1px solid var(--line)}.eyebrow{color:var(--accent2);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}.hero{max-width:900px;margin:auto}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;margin:15px 0}.student-info{color:var(--accent2);font-size:.9rem;letter-spacing:.08em;margin-top:12px;font-weight:500}header p{max-width:720px;margin:18px auto;color:var(--muted);font-size:1.08rem}.tag{display:inline-block;border:1px solid var(--line);background:#111a2c;padding:6px 12px;border-radius:99px;color:var(--accent2);font-size:.85rem;margin:5px}
+.layout{max-width:1180px;margin:0 auto;padding:28px 20px 70px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px}
+nav{position:sticky;top:20px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}nav strong{display:block;margin:0 0 10px}nav a{display:block;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:.94rem}nav a:hover{background:var(--panel2);color:var(--text)}
+main{min-width:0}.card{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);margin-bottom:22px;box-shadow:0 12px 35px #0002}.section-no{color:var(--accent2);font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h2{font-size:1.75rem;line-height:1.25;margin:6px 0 16px}h3{font-size:1.15rem;margin:24px 0 8px;color:#dce8ff}p{margin:10px 0;color:#d3dcef}.muted{color:var(--muted)}ul,ol{padding-left:23px;color:#d3dcef}li{margin:6px 0}
+.formula,.code{background:var(--code);border:1px solid #263752;border-radius:12px;padding:15px 18px;margin:14px 0;overflow-x:auto}.formula{text-align:center;font:600 1.15rem Georgia,serif;color:#b9d4ff}.code{font: .98rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#aee9d2;white-space:pre-wrap}
+.note{border-left:4px solid var(--accent);background:#17243a;padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0;color:#dce7fa}.good{border-left-color:var(--accent2)}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:11px;text-align:left;vertical-align:top}th{background:#1c2a43;color:#dce8ff}td{color:#d0daeb}tr:nth-child(even) td{background:#111b2d}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:16px}.mini h3{margin:0 0 7px}.mini p{font-size:.94rem;margin:0}
+button{background:var(--accent);border:0;color:#081225;font-weight:750;border-radius:9px;padding:10px 14px;cursor:pointer}button:hover{filter:brightness(1.08)}input{background:#0b1425;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:8px;font:inherit;width:100%;max-width:250px}.interactive{background:#101a2c;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:15px}.result{font-family:ui-monospace,monospace;color:var(--accent2);overflow-wrap:anywhere;margin-top:12px}
+.video-card{background:linear-gradient(145deg,#101a2c,#0b1425);border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#050b16}.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.video-placeholder{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;width:100%;overflow:hidden;border:1px solid #30466b;border-radius:12px;background:radial-gradient(circle at 50% 45%,#203d69 0,#142642 42%,#080f1d 100%);text-align:center}
+.video-placeholder:before,.video-placeholder:after{content:"";position:absolute;border:1px solid #79a9ff22;border-radius:50%;width:260px;height:260px}
+.video-placeholder:after{width:360px;height:360px}
+.video-placeholder-content{position:relative;z-index:1;padding:20px}
+.play-icon{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#79a9ff22;border:1px solid #79a9ff88;color:#b9d4ff;font-size:1.7rem;padding-left:4px}
+.video-placeholder h3{margin:0 0 6px;font-size:1.1rem}
+.video-placeholder p{margin:0;color:var(--muted);font-size:.9rem}
+.video-status{display:inline-block;margin-top:14px;padding:5px 11px;border:1px solid #52617b;border-radius:99px;color:#c5d0e4;font-size:.78rem}
+.video-caption{margin:13px 2px 2px;color:var(--muted);font-size:.92rem}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static}nav a{display:inline-block}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="eyebrow">Theory of Computation · Learning Notes</div>
+  <h1>Context-Sensitive Grammar<br>& Linear Bounded Automata</h1>
+  <div class="student-info">Damai Satrio | D121251100</div>
+  <p>Materi ringkas dan terstruktur untuk memahami pengertian CSG, perbandingan grammar, production rules, serta cara kerja Linear Bounded Automata.</p>
+  <span class="tag">Type-1 Grammar</span><span class="tag">Production Rules</span><span class="tag">LBA</span>
+ </div>
+</header>
+<div class="layout">
+<nav aria-label="Daftar isi">
+ <strong>Daftar Isi</strong>
+ <a href="#intro">1. What is CSG?</a>
+ <a href="#comparison">2. Grammar Comparison</a>
+ <a href="#production">3. Production Rules</a>
+ <a href="#lba">4. Linear Bounded Automata</a>
+ <a href="#video">5. Video Pembelajaran</a>
+ <a href="#summary">Kesimpulan</a>
+</nav>
+<main>
+<section class="card" id="intro">
+ <div class="section-no">01 · Definition</div>
+ <h2>What is Context-Sensitive Grammar?</h2>
+ <p><b>Context-Sensitive Grammar (CSG)</b> adalah tata bahasa formal yang aturan produksinya dapat bergantung pada konteks di sekitar non-terminal yang akan diganti. CSG dikenal sebagai <b>Type-1 Grammar</b> dalam Chomsky Hierarchy.</p>
+ <p>Secara umum, aturan produksinya dapat ditulis:</p>
+ <div class="formula">αAβ → αγβ</div>
+ <ul>
+  <li><b>A</b> adalah non-terminal yang akan diganti.</li>
+  <li><b>α</b> adalah konteks di sebelah kiri A.</li>
+  <li><b>β</b> adalah konteks di sebelah kanan A.</li>
+  <li><b>γ</b> adalah string pengganti yang tidak kosong.</li>
+ </ul>
+ <p>Simbol konteks α dan β dipertahankan. Penggantian A berlaku ketika A berada pada konteks yang sesuai.</p>
+ <div class="code">aAb → aXYb</div>
+ <p>Dalam contoh ini, A diganti menjadi XY hanya pada pola <b>aAb</b>. Simbol a dan b tetap ada.</p>
+ <div class="note"><b>Sifat penting:</b> CSG bersifat non-contracting, yaitu panjang string di sisi kanan aturan tidak boleh lebih pendek daripada sisi kiri: |u| ≤ |v| untuk produksi u → v. Dalam definisi standar, produksi S → ε dapat diizinkan jika simbol awal S tidak muncul di sisi kanan produksi mana pun.</div>
+</section>
+
+<section class="card" id="comparison">
+ <div class="section-no">02 · Comparison</div>
+ <h2>Difference: Regular, Context-Free, and Context-Sensitive Grammar</h2>
+ <p>Ketiganya berada dalam Chomsky Hierarchy. Perbedaan utamanya terletak pada bentuk aturan produksi dan kemampuan model komputasi yang mengenalinya.</p>
+ <h3>A. Regular Grammar (RG) — Type-3</h3>
+ <p>Regular Grammar memiliki aturan produksi yang sederhana. Salah satu bentuk right-linear adalah:</p>
+ <div class="formula">A → aB &nbsp; atau &nbsp; A → a</div>
+ <p>A dan B adalah non-terminal, sedangkan a adalah terminal. Grammar ini dikenali oleh Finite Automata dan cocok untuk pola sederhana, seperti pola teks dan token.</p>
+ <div class="code">S → aA
+A → b
+
+Derivasi:
+S ⇒ aA ⇒ ab</div>
+ <h3>B. Context-Free Grammar (CFG) — Type-2</h3>
+ <p>Dalam CFG, sisi kiri setiap produksi harus terdiri dari tepat satu non-terminal. Penggantian tidak bergantung pada simbol di sekitarnya.</p>
+ <div class="formula">A → γ</div>
+ <p>CFG dikenali oleh Pushdown Automata (PDA), yang memiliki memori berbentuk stack.</p>
+ <div class="code">S → aSb
+S → ε
+
+Derivasi:
+S ⇒ aSb ⇒ aaSbb ⇒ aabb</div>
+ <h3>C. Context-Sensitive Grammar (CSG) — Type-1</h3>
+ <p>CSG memungkinkan aturan yang mempertimbangkan konteks. Aturannya tidak boleh memperpendek string, sehingga CSG dapat menggambarkan bahasa yang lebih kompleks daripada CFG.</p>
+ <div class="formula">αAβ → αγβ</div>
+ <p>CSG dikenali oleh Linear Bounded Automata (LBA).</p>
+ <h3>Comparison Table</h3>
+ <table>
+  <thead><tr><th>Aspek</th><th>Regular Grammar</th><th>Context-Free Grammar</th><th>Context-Sensitive Grammar</th></tr></thead>
+  <tbody>
+   <tr><td>Chomsky Type</td><td>Type-3</td><td>Type-2</td><td>Type-1</td></tr>
+   <tr><td>Bentuk produksi</td><td>A → aB atau A → a</td><td>A → γ</td><td>αAβ → αγβ (bentuk umum)</td></tr>
+   <tr><td>Ketergantungan konteks</td><td>Tidak</td><td>Tidak</td><td>Ya</td></tr>
+   <tr><td>Automata</td><td>Finite Automata (FA)</td><td>Pushdown Automata (PDA)</td><td>Linear Bounded Automata (LBA)</td></tr>
+   <tr><td>Memori utama</td><td>Finite states</td><td>Stack</td><td>Tape terbatas secara linear</td></tr>
+   <tr><td>Contoh bahasa</td><td>{ aⁿ | n ≥ 0 }</td><td>{ aⁿbⁿ | n ≥ 0 }</td><td>{ aⁿbⁿcⁿ | n ≥ 1 }</td></tr>
+  </tbody>
+ </table>
+ <div class="note good"><b>Hubungan kemampuan:</b> Regular Languages ⊊ Context-Free Languages ⊊ Context-Sensitive Languages. Artinya, setiap bahasa regular adalah context-free, dan setiap bahasa context-free adalah context-sensitive, tetapi kebalikannya tidak selalu benar.</div>
+</section>
+
+<section class="card" id="production">
+ <div class="section-no">03 · Production Rules</div>
+ <h2>How Does the Production Rule Work?</h2>
+ <p><b>Production rule</b> adalah aturan yang menentukan bagaimana simbol dalam grammar dapat diganti untuk membentuk string. Pada CSG, aturan dapat mensyaratkan konteks tertentu.</p>
+ <h3>Example 1: Context-dependent replacement</h3>
+ <div class="formula">aAb → aBBb</div>
+ <ol>
+  <li>Mulai dengan string <b>aAb</b>.</li>
+  <li>Periksa bahwa A berada di antara a dan b.</li>
+  <li>Terapkan aturan: A diganti dengan BB.</li>
+  <li>Hasilnya adalah <b>aBBb</b>.</li>
+ </ol>
+ <div class="code">aAb ⇒ aBBb</div>
+ <p>Perhatikan bahwa a dan b tetap dipertahankan sebagai konteks.</p>
+ <h3>Example 2: Deriving a string in the language aⁿbⁿcⁿ</h3>
+ <p>Bahasa ini berisi string dengan jumlah a, b, dan c yang sama, serta urutan a lalu b lalu c. Contohnya: <b>abc</b>, <b>aabbcc</b>, dan <b>aaabbbccc</b>.</p>
+ <p>Salah satu grammar CSG untuk bahasa tersebut menggunakan produksi berikut:</p>
+ <div class="code">S  → aSBC
+S  → aBC
+CB → BC
+aB → ab
+bB → bb
+bC → bc</div>
+ <p>Contoh derivasi untuk menghasilkan <b>aabbcc</b>:</p>
+ <div class="code">S
+⇒ aSBC
+⇒ aaBCBC
+⇒ aaBBCC
+⇒ aabBCC
+⇒ aabbCC
+⇒ aabbcC
+⇒ aabbcc</div>
+ <p>Setiap langkah menerapkan satu aturan produksi. Aturan CB → BC mengatur ulang simbol perantara agar B dan C terkumpul, kemudian aturan berikutnya mengubahnya menjadi terminal b dan c.</p>
+ <div class="note">Contoh ini menunjukkan bahwa production rules digunakan berulang kali. Hasil antara masih dapat mengandung non-terminal; derivasi selesai ketika seluruh simbol sudah menjadi terminal.</div>
+ <div class="interactive">
+  <b>Coba aturan produksi sederhana</b>
+  <p class="muted">Masukkan string yang sesuai dengan pola aAb untuk melihat hasil penerapan aturan aAb → aBBb.</p>
+  <input id="sourceString" value="aAb" aria-label="String input">
+  <button onclick="applyRule()">Terapkan aturan</button>
+  <div class="result" id="ruleResult" aria-live="polite">Hasil akan muncul di sini.</div>
+ </div>
+</section>
+
+<section class="card" id="lba">
+ <div class="section-no">04 · Automata</div>
+ <h2>Introduction to Linear Bounded Automata (LBA)</h2>
+ <p><b>Linear Bounded Automaton (LBA)</b> adalah model komputasi berupa Turing Machine terbatas yang ruang pitanya dibatasi secara linear terhadap panjang input. LBA digunakan untuk mengenali Context-Sensitive Languages.</p>
+ <h3>Main Components</h3>
+ <div class="grid2">
+  <div class="mini"><h3>Input / Tape</h3><p>Tempat simbol input dan ruang kerja mesin disimpan. Panjang ruang yang dapat digunakan dibatasi secara linear terhadap input.</p></div>
+  <div class="mini"><h3>Read/Write Head</h3><p>Bagian yang membaca simbol dan, sesuai transisi, dapat menulis atau mengganti simbol pada sel pita.</p></div>
+  <div class="mini"><h3>Finite Control</h3><p>Mengatur state mesin dan menentukan tindakan berdasarkan state serta simbol yang sedang dibaca.</p></div>
+  <div class="mini"><h3>Boundary</h3><p>Batas yang mencegah head menggunakan ruang pita di luar area yang diizinkan.</p></div>
+ </div>
+ <h3>How LBA Works</h3>
+ <ol>
+  <li>LBA menerima input pada pita.</li>
+  <li>Head membaca simbol sesuai urutan transisi mesin.</li>
+  <li>Mesin dapat mengubah simbol dan bergerak ke kiri atau kanan selama tetap berada dalam batas pita.</li>
+  <li>Mesin berhenti pada state accept jika input termasuk bahasa yang dikenali, atau reject jika tidak diterima.</li>
+ </ol>
+ <h3>Example Language</h3>
+ <div class="formula">L = { aⁿbⁿcⁿ | n ≥ 1 }</div>
+ <p>Contoh string yang diterima:</p>
+ <div class="code">abc       (1 a, 1 b, 1 c)
+aabbcc    (2 a, 2 b, 2 c)
+aaabbbccc (3 a, 3 b, 3 c)</div>
+ <p>Contoh string yang tidak termasuk bahasa:</p>
+ <div class="code">aabcc     (jumlah a dan b tidak sama)
+abbc      (jumlah a, b, c tidak sama)
+aaabbcc   (jumlah a, b, c tidak sama)</div>
+ <p>LBA dapat mengenali bahasa ini dengan menggunakan ruang pita terbatas untuk menandai dan mencocokkan simbol-simbol input. Penjelasan tersebut menggambarkan idenya; detail transisi bergantung pada rancangan mesin.</p>
+ <h3>Turing Machine vs LBA</h3>
+ <table>
+  <thead><tr><th>Aspek</th><th>Turing Machine umum</th><th>Linear Bounded Automaton</th></tr></thead>
+  <tbody>
+   <tr><td>Ruang pita</td><td>Dapat menggunakan pita tanpa batas tetap yang ditentukan oleh panjang input.</td><td>Dibatasi oleh fungsi linear dari panjang input.</td></tr>
+   <tr><td>Memori</td><td>Tidak dibatasi secara linear oleh input.</td><td>O(n) untuk input sepanjang n.</td></tr>
+   <tr><td>Kelas bahasa</td><td>Recursively enumerable languages</td><td>Context-sensitive languages (dengan model nondeterministik standar).</td></tr>
+  </tbody>
+ </table>
+ <div class="note good"><b>Catatan teori:</b> Dalam karakterisasi standar, Context-Sensitive Languages dikenali oleh nondeterministic LBA. Istilah LBA dalam materi pengantar biasanya merujuk pada model tersebut.</div>
+</section>
+
+<section class="card" id="video">
+ <div class="section-no">05 · Video Learning</div>
+ <h2>Video Pembelajaran CSG dan LBA</h2>
+ <p>Pelajari kembali materi Context-Sensitive Grammar dan Linear Bounded Automata melalui video pembelajaran berikut.</p>
+ <div class="video-card">
+  <div class="video-frame">
+   <iframe
+    src="https://drive.google.com/file/d/1ajnpbLF942J7bpepw8qhDvElJADMPBu8/preview"
+    title="Video Pembelajaran Context-Sensitive Grammar dan Linear Bounded Automata"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+   </iframe>
+  </div>
+  <p class="video-caption">Video pembelajaran mengenai pengertian CSG, Hierarki Chomsky, aturan produksi, dan Linear Bounded Automata.</p>
+ </div>
+</section>
+
+<section class="card" id="summary">
+ <div class="section-no">05 · Summary</div>
+ <h2>Conclusion</h2>
+ <ol>
+  <li><b>Context-Sensitive Grammar</b> adalah tata bahasa Type-1 yang aturan produksinya dapat mempertimbangkan konteks dan tidak memperpendek string.</li>
+  <li><b>Perbedaan grammar</b> terletak pada bentuk aturan produksi dan model automata yang mengenalinya: FA untuk RG, PDA untuk CFG, dan LBA untuk CSG.</li>
+  <li><b>Production rule</b> menentukan bagaimana simbol diganti. Pada CSG, konteks di sekitar non-terminal dapat menentukan apakah penggantian boleh dilakukan.</li>
+  <li><b>Linear Bounded Automata</b> adalah model Turing Machine dengan ruang pita yang dibatasi secara linear terhadap panjang input, dan mengenali bahasa context-sensitive.</li>
+ </ol>
+ <div class="formula">Regular Grammar ⊊ Context-Free Grammar ⊊ Context-Sensitive Grammar</div>
+ <p class="muted">Materi ini disusun sebagai ringkasan pembelajaran Teori Bahasa dan Automata.</p>
+</section>
+</main>
+</div>
+<footer>Context-Sensitive Grammar & Linear Bounded Automata · Learning Website</footer>
+<script>
+function applyRule(){
+ const input=document.getElementById('sourceString').value.trim();
+ const output=document.getElementById('ruleResult');
+ if(input==='aAb'){
+  output.textContent='Berhasil: aAb → aBBb';
+ }else{
+  output.textContent='Aturan tidak dapat diterapkan pada input ini. Contoh ini mensyaratkan string tepat aAb.';
+ }
+}
+</script>
+</body>
+</html>
