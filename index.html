@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Materi pembelajaran Context-Sensitive Grammar dan Linear Bounded Automata.">
-<title>Context-Sensitive Grammar & LBA</title>
+<meta name="description" content="Website pembelajaran Teori Bahasa Formal dan Automata: CSG, LBA, Context-Free Language, dan penerapannya.">
+<title>Theory of Computation | Damai Satrio</title>
 <style>
 :root{--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--text:#edf2ff;--muted:#a9b5cc;--accent:#79a9ff;--accent2:#8de0c1;--line:#2a3854;--code:#0a1222}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2b4a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{padding:64px 22px 48px;text-align:center;border-bottom:1px solid var(--line)}.eyebrow{color:var(--accent2);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}.hero{max-width:900px;margin:auto}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;margin:15px 0}.student-info{color:var(--accent2);font-size:.9rem;letter-spacing:.08em;margin-top:12px;font-weight:500}header p{max-width:720px;margin:18px auto;color:var(--muted);font-size:1.08rem}.tag{display:inline-block;border:1px solid var(--line);background:#111a2c;padding:6px 12px;border-radius:99px;color:var(--accent2);font-size:.85rem;margin:5px}
-.layout{max-width:1180px;margin:0 auto;padding:28px 20px 70px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px}
-nav{position:sticky;top:20px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}nav strong{display:block;margin:0 0 10px}nav a{display:block;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:.94rem}nav a:hover{background:var(--panel2);color:var(--text)}
+header{padding:48px 22px 38px;text-align:center;border-bottom:1px solid var(--line)}.eyebrow{color:var(--accent2);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}.hero{max-width:900px;margin:auto}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;margin:15px 0}.student-info{color:var(--accent2);font-size:.9rem;letter-spacing:.08em;margin-top:12px;font-weight:500}header p{max-width:720px;margin:18px auto;color:var(--muted);font-size:1.08rem}.tag{display:inline-block;border:1px solid var(--line);background:#111a2c;padding:6px 12px;border-radius:99px;color:var(--accent2);font-size:.85rem;margin:5px}
+.layout{max-width:1280px;margin:0 auto;padding:28px 20px 70px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:28px}
+nav{position:sticky;top:20px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}nav strong{display:block;margin:0 0 12px}nav .page-link{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);font:inherit;font-size:.94rem;font-weight:600;padding:10px;border-radius:9px;margin:4px 0;border:1px solid transparent}nav .page-link:hover{background:var(--panel2);color:var(--text)}nav .page-link.active{background:#1b2d4a;color:#dce8ff;border-color:#385783}nav .subnav{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}nav .subnav a{display:block;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.85rem}nav .subnav a:hover{background:var(--panel2);color:var(--text)}.page-content{min-width:0}.page-panel{display:none}.page-panel.active{display:block}
 main{min-width:0}.card{background:linear-gradient(145deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);margin-bottom:22px;box-shadow:0 12px 35px #0002}.section-no{color:var(--accent2);font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h2{font-size:1.75rem;line-height:1.25;margin:6px 0 16px}h3{font-size:1.15rem;margin:24px 0 8px;color:#dce8ff}p{margin:10px 0;color:#d3dcef}.muted{color:var(--muted)}ul,ol{padding-left:23px;color:#d3dcef}li{margin:6px 0}
 .formula,.code{background:var(--code);border:1px solid #263752;border-radius:12px;padding:15px 18px;margin:14px 0;overflow-x:auto}.formula{text-align:center;font:600 1.15rem Georgia,serif;color:#b9d4ff}.code{font: .98rem/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#aee9d2;white-space:pre-wrap}
 .note{border-left:4px solid var(--accent);background:#17243a;padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0;color:#dce7fa}.good{border-left-color:var(--accent2)}
@@ -29,29 +29,42 @@ button{background:var(--accent);border:0;color:#081225;font-weight:750;border-ra
 .video-status{display:inline-block;margin-top:14px;padding:5px 11px;border:1px solid #52617b;border-radius:99px;color:#c5d0e4;font-size:.78rem}
 .video-caption{margin:13px 2px 2px;color:var(--muted);font-size:.92rem}
 footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--line);font-size:.9rem}
-@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static}nav a{display:inline-block}.grid2{grid-template-columns:1fr}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}nav{position:static}nav .page-link{display:inline-block;width:auto;margin:3px 2px}nav .subnav a{display:inline-block}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
  <div class="hero">
-  <div class="eyebrow">Theory of Computation · Learning Notes</div>
-  <h1>Context-Sensitive Grammar<br>& Linear Bounded Automata</h1>
+  <div class="eyebrow">Theory of Computation · Learning Website</div>
+  <h1>Formal Language<br>& Automata Theory</h1>
   <div class="student-info">Damai Satrio | D121251100</div>
-  <p>Materi ringkas dan terstruktur untuk memahami pengertian CSG, perbandingan grammar, production rules, serta cara kerja Linear Bounded Automata.</p>
-  <span class="tag">Type-1 Grammar</span><span class="tag">Production Rules</span><span class="tag">LBA</span>
+  <p>Media pembelajaran interaktif mengenai hierarki Chomsky, formal language, automata, dan penerapannya dalam ilmu komputer.</p>
+  <span class="tag">Chomsky Hierarchy</span><span class="tag">Formal Languages</span><span class="tag">Automata</span>
  </div>
 </header>
 <div class="layout">
-<nav aria-label="Daftar isi">
- <strong>Daftar Isi</strong>
- <a href="#intro">1. What is CSG?</a>
- <a href="#comparison">2. Grammar Comparison</a>
- <a href="#production">3. Production Rules</a>
- <a href="#lba">4. Linear Bounded Automata</a>
- <a href="#video">5. Video Pembelajaran</a>
- <a href="#summary">Kesimpulan</a>
+<nav aria-label="Navigasi halaman">
+ <strong>Daftar Halaman</strong>
+ <button class="page-link active" data-page="page-csg" onclick="showPage('page-csg',this)">01 · CSG &amp; LBA</button>
+ <button class="page-link" data-page="page-cfl" onclick="showPage('page-cfl',this)">02 · Context-Free Language</button>
+ <button class="page-link" data-page="page-uses" onclick="showPage('page-uses',this)">03 · Pemanfaatan Teori</button>
+ <div class="subnav" id="page-subnav">
+  <div class="subnav-group" data-subnav="page-csg">
+   <strong>CSG &amp; LBA</strong>
+   <a href="#intro">Pengertian CSG</a><a href="#comparison">Hierarki Chomsky</a><a href="#production">Production Rules</a><a href="#lba">Linear Bounded Automata</a><a href="#video">Video Pembelajaran</a><a href="#summary">Kesimpulan</a>
+  </div>
+  <div class="subnav-group" data-subnav="page-cfl" hidden>
+   <strong>Context-Free Language</strong>
+   <a href="#cfl-intro">Pengertian CFL</a><a href="#cfl-hierarchy">Relasi Chomsky</a><a href="#cfl-why">Mengapa CFL penting?</a><a href="#cfl-how">Cara kerja CFG</a><a href="#pda">Pushdown Automaton</a><a href="#pda-example">Contoh PDA</a><a href="#cfl-summary">Kesimpulan</a>
+  </div>
+  <div class="subnav-group" data-subnav="page-uses" hidden>
+   <strong>Pemanfaatan Teori</strong>
+   <a href="#uses-intro">Pengantar</a><a href="#compiler">Compiler &amp; Interpreter</a><a href="#pattern">Pencarian Pola</a><a href="#systems">Sistem &amp; Protokol</a><a href="#language-data">Pemrosesan Bahasa</a><a href="#verification">Verifikasi &amp; Keamanan</a><a href="#uses-summary">Kesimpulan</a>
+  </div>
+ </div>
 </nav>
+<div class="page-content">
+<section class="page-panel active" id="page-csg">
 <main>
 <section class="card" id="intro">
  <div class="section-no">01 · Definition</div>
@@ -226,9 +239,127 @@ aaabbcc   (jumlah a, b, c tidak sama)</div>
  <p class="muted">Materi ini disusun sebagai ringkasan pembelajaran Teori Bahasa dan Automata.</p>
 </section>
 </main>
+</section>
+
+<section class="page-panel" id="page-cfl">
+<main>
+<section class="card" id="cfl-intro">
+ <div class="section-no">PAGE 02 · FORMAL LANGUAGE</div>
+ <h2>Context-Free Language (CFL)</h2>
+ <p><b>Context-Free Language (CFL)</b> adalah himpunan string yang dapat dihasilkan oleh suatu <b>Context-Free Grammar (CFG)</b>. Disebut context-free karena setiap aturan produksinya mengganti satu non-terminal tanpa mensyaratkan simbol di kiri atau kanannya.</p>
+ <div class="formula">A → γ</div>
+ <p>Di sini A adalah satu non-terminal, sedangkan γ adalah rangkaian terminal dan/atau non-terminal, termasuk kemungkinan ε (string kosong).</p>
+ <div class="note"><b>Gagasan utama:</b> CFG adalah perangkat aturan untuk membentuk string, sedangkan CFL adalah kumpulan semua string yang dapat dibentuk dari aturan itu. Satu CFG menghasilkan satu bahasa; bahasa yang sama juga dapat memiliki lebih dari satu CFG yang ekuivalen.</div><h3>Unsur dalam sebuah CFG</h3><ul><li><b>Non-terminal (V):</b> simbol bantu yang dapat dikembangkan, misalnya S atau A.</li><li><b>Terminal (Σ):</b> simbol akhir yang muncul pada string, misalnya a dan b.</li><li><b>Production (P):</b> aturan untuk mengganti non-terminal.</li><li><b>Start symbol (S):</b> simbol awal tempat derivasi dimulai.</li></ul><p>Disebut bebas konteks karena aturan untuk mengganti A tetap dapat diterapkan tanpa memeriksa simbol sebelum atau sesudah A. Ini berbeda dari CSG yang dapat mempertimbangkan konteks.</p>
+</section>
+<section class="card" id="cfl-hierarchy">
+ <div class="section-no">01 · WHAT</div><h2>Relasi CFL dengan Chomsky Hierarchy</h2>
+ <p>Dalam Hierarki Chomsky, Context-Free Grammar berada pada <b>Type-2</b>. Kelas ini lebih kuat daripada Regular Grammar (Type-3), tetapi lebih terbatas daripada Context-Sensitive Grammar (Type-1).</p>
+ <table><thead><tr><th>Type</th><th>Grammar</th><th>Automata pengenal</th><th>Ciri aturan</th></tr></thead><tbody>
+ <tr><td>Type-3</td><td>Regular Grammar</td><td>Finite Automaton (FA)</td><td>Produksi linear, misalnya A → aB atau A → a.</td></tr>
+ <tr><td>Type-2</td><td>Context-Free Grammar</td><td>Pushdown Automaton (PDA)</td><td>Satu non-terminal di sisi kiri: A → γ.</td></tr>
+ <tr><td>Type-1</td><td>Context-Sensitive Grammar</td><td>Linear Bounded Automaton (LBA)</td><td>Produksi tidak memperpendek string, secara umum konteks dapat diperhitungkan.</td></tr>
+ <tr><td>Type-0</td><td>Unrestricted Grammar</td><td>Turing Machine</td><td>Produksi tidak dibatasi seperti Type-1 sampai Type-3.</td></tr>
+ </tbody></table>
+ <div class="formula">Regular ⊊ Context-Free ⊊ Context-Sensitive ⊊ Recursively Enumerable</div>
+ <p class="muted">Setiap bahasa regular adalah context-free, tetapi tidak setiap context-free language adalah regular. Setiap context-free language juga termasuk context-sensitive language dalam hierarki standar.</p><div class="note"><b>Contoh pembeda:</b> Bahasa {aⁿbⁿ | n ≥ 0} seperti ab, aabb, dan aaabbb adalah CFL, tetapi bukan regular language. Finite Automaton tidak memiliki memori stack untuk mencocokkan jumlah a dan b secara umum, sedangkan PDA dapat melakukannya.</div>
+</section>
+<section class="card" id="cfl-why">
+ <div class="section-no">02 · WHY</div><h2>Mengapa Context-Free Language Penting?</h2>
+ <div class="grid2">
+  <div class="mini"><h3>Struktur bertingkat</h3><p>CFL dapat menggambarkan struktur bersarang seperti tanda kurung, blok kode, dan ekspresi aritmetika.</p></div>
+  <div class="mini"><h3>Dasar parsing</h3><p>CFG menjadi dasar parser yang memeriksa apakah susunan token mengikuti aturan sintaks suatu bahasa pemrograman.</p></div>
+  <div class="mini"><h3>Bahasa pemrograman</h3><p>Struktur seperti pemanggilan fungsi, ekspresi, dan blok pernyataan dapat dijelaskan melalui aturan grammar.</p></div>
+  <div class="mini"><h3>Model komputasi</h3><p>CFL memperkenalkan kebutuhan memori stack, yang tidak dimiliki Finite Automaton biasa.</p></div>
+ </div>
+</section>
+<section class="card" id="cfl-how">
+ <div class="section-no">03 · HOW</div><h2>Bagaimana CFG Menghasilkan CFL?</h2>
+ <p>CFG terdiri dari empat komponen: himpunan non-terminal, himpunan terminal, simbol awal, dan aturan produksi. Proses membentuk string disebut <b>derivasi</b>. Pada setiap langkah, satu non-terminal dipilih lalu diganti menggunakan salah satu produksi yang tersedia. Proses berakhir ketika tidak ada non-terminal tersisa.</p>
+ <h3>Contoh grammar untuk L = { aⁿbⁿ | n ≥ 0 }</h3>
+ <div class="code">S → aSb
+S → ε</div>
+ <p>Aturan pertama menambahkan satu simbol a di depan dan satu simbol b di belakang. Aturan kedua mengakhiri proses dengan string kosong.</p>
+ <div class="code">S ⇒ aSb
+  ⇒ aaSbb
+  ⇒ aabb</div>
+ <p>Dengan demikian, grammar dapat menghasilkan ε, ab, aabb, aaabbb, dan seterusnya. Jumlah a selalu sama dengan jumlah b, dan semua a berada sebelum b.</p>
+</section>
+<section class="card" id="pda">
+ <div class="section-no">04 · COMPUTATIONAL MODEL</div><h2>Mesin Logika: Pushdown Automaton (PDA)</h2>
+ <h3>What is PDA?</h3>
+ <p><b>Pushdown Automaton</b> adalah finite automaton yang dilengkapi memori tambahan berupa <b>stack</b> (tumpukan). Stack bekerja dengan prinsip LIFO: Last In, First Out, yaitu elemen terakhir yang dimasukkan akan menjadi elemen pertama yang dikeluarkan.</p>
+ <div class="grid2">
+  <div class="mini"><h3>Input</h3><p>String yang akan diperiksa oleh mesin, dibaca dari kiri ke kanan.</p></div>
+  <div class="mini"><h3>Finite control</h3><p>Menyimpan state dan menentukan transisi mesin.</p></div>
+  <div class="mini"><h3>Stack</h3><p>Memori tumpukan untuk menyimpan simbol yang perlu dicocokkan.</p></div>
+  <div class="mini"><h3>Acceptance</h3><p>Mesin menerima string sesuai kondisi penerimaan, misalnya state akhir atau stack kosong sesuai rancangan PDA.</p></div>
+ </div>
+ <h3>How does PDA work?</h3>
+ <ol><li>Mesin membaca simbol input satu per satu.</li><li>Ketika membaca a, mesin melakukan <b>push</b> simbol penanda ke stack.</li><li>Ketika mulai membaca b, mesin melakukan <b>pop</b> satu penanda untuk setiap b.</li><li>Input diterima jika seluruh input habis dan semua penanda yang sesuai telah dipasangkan, dengan kondisi penerimaan yang ditetapkan mesin.</li></ol>
+ <div class="note good"><b>Intuisi:</b> Stack membantu PDA mengingat berapa banyak a yang sudah dibaca, lalu mencocokkannya dengan jumlah b. Saat membaca bagian a, tumpukan bertambah. Saat membaca bagian b, tumpukan berkurang. Jika b muncul terlalu banyak, urutan input salah, atau masih ada penanda tersisa di akhir, string ditolak.</div><h3>Transisi secara konseptual</h3><p>Transisi PDA ditentukan oleh state saat ini, simbol input (atau ε), dan simbol pada puncak stack. Mesin kemudian berpindah state serta dapat melakukan operasi push, pop, atau mengganti simbol puncak stack. Karena memiliki stack, PDA dapat menangani pola bersarang yang tidak dapat ditangani oleh finite automaton biasa.</p>
+</section>
+<section class="card" id="pda-example">
+ <div class="section-no">05 · EXAMPLE</div><h2>Contoh Proses PDA untuk aⁿbⁿ</h2>
+ <p>Uji string <b>aabb</b>. Untuk setiap a, PDA menyimpan satu penanda A. Untuk setiap b, PDA menghapus satu penanda A.</p>
+ <table><thead><tr><th>Langkah</th><th>Simbol dibaca</th><th>Aksi stack</th><th>Isi stack (bawah → atas)</th></tr></thead><tbody>
+ <tr><td>Awal</td><td>—</td><td>Mulai</td><td>Z₀</td></tr><tr><td>1</td><td>a</td><td>Push A</td><td>Z₀, A</td></tr><tr><td>2</td><td>a</td><td>Push A</td><td>Z₀, A, A</td></tr><tr><td>3</td><td>b</td><td>Pop A</td><td>Z₀, A</td></tr><tr><td>4</td><td>b</td><td>Pop A</td><td>Z₀</td></tr><tr><td>Akhir</td><td>Input habis</td><td>Penanda habis</td><td>Diterima</td></tr>
+ </tbody></table>
+ <div class="interactive">
+  <b>Simulasi sederhana PDA</b><p class="muted">Masukkan string dengan pola beberapa a diikuti jumlah b yang sama, misalnya aabb atau aaabbb.</p>
+  <input id="pdaInput" value="aabb" aria-label="Input untuk simulasi PDA"><button onclick="testPDA()">Uji string</button>
+  <div class="result" id="pdaResult" aria-live="polite">Hasil simulasi akan muncul di sini.</div>
+ </div>
+ <div class="note">Contoh bahasa: <b>ab</b>, <b>aabb</b>, dan <b>aaabbb</b> diterima. String <b>aab</b>, <b>abb</b>, atau <b>abab</b> ditolak karena jumlah atau urutannya tidak sesuai.</div>
+</section>
+<section class="card" id="cfl-summary"><div class="section-no">06 · SUMMARY</div><h2>Kesimpulan Context-Free Language</h2><ol><li>CFL adalah bahasa yang dihasilkan oleh Context-Free Grammar (Type-2).</li><li>CFG menggunakan produksi dengan satu non-terminal di sisi kiri.</li><li>PDA mengenali CFL dengan bantuan memori stack.</li><li>CFL penting untuk menjelaskan struktur bersarang dan sintaks bahasa pemrograman.</li></ol></section>
+</main>
+</section>
+
+<section class="page-panel" id="page-uses">
+<main>
+<section class="card" id="uses-intro"><div class="section-no">PAGE 03 · APPLICATION</div><h2>Pemanfaatan Pengetahuan Teori Bahasa Formal dan Automata</h2><p>Teori bahasa formal dan automata bukan hanya konsep matematika. Konsep ini menjadi dasar berbagai teknologi komputer, terutama saat sistem perlu membaca pola, memahami struktur, memvalidasi input, dan memproses instruksi.</p></section>
+<section class="card" id="compiler"><div class="section-no">01 · COMPILER DESIGN</div><h2>Compiler dan Interpreter</h2><p>Compiler menerjemahkan program sumber menjadi bentuk yang dapat dijalankan komputer. Teori bahasa formal digunakan pada beberapa tahap penting. Secara sederhana, compiler membaca karakter, mengelompokkannya menjadi token, memeriksa susunan token berdasarkan grammar, lalu melanjutkan ke analisis semantik dan pembentukan kode.</p>
+ <div class="grid2"><div class="mini"><h3>Lexical analysis — DFA</h3><p>Finite Automata mengenali token seperti identifier, angka, operator, dan keyword dari rangkaian karakter.</p></div><div class="mini"><h3>Syntax analysis — CFG</h3><p>Context-Free Grammar dan parser memeriksa struktur token, misalnya ekspresi aritmetika, deklarasi, dan blok kode.</p></div></div>
+ <div class="code">Contoh kode: total = harga + 10;
+Token: IDENTIFIER, ASSIGN, IDENTIFIER, PLUS, NUMBER, SEMICOLON
+
+Grammar membantu parser memeriksa apakah susunan token valid.</div>
+</section>
+<section class="card" id="pattern"><div class="section-no">02 · TEXT PROCESSING</div><h2>Pencarian Pola dan Validasi Input</h2><p>Regular Expression dan Finite Automata digunakan untuk mencari atau memvalidasi pola teks. Contohnya pemeriksaan format kode pos, identifier, atau pola tertentu pada dokumen.</p><ul><li>Validasi format input pada formulir.</li><li>Pencarian pola pada editor teks.</li><li>Filter dan pemrosesan log aplikasi.</li><li>Pengenalan token dalam source code.</li></ul><div class="note">Catatan: regex pada banyak bahasa pemrograman praktis memiliki fitur tambahan, tetapi pola regular dan finite automata merupakan fondasi teorinya.</div><h3>Contoh sederhana</h3><p>Misalnya sebuah aplikasi meminta kode produk dengan pola tiga huruf kapital diikuti empat angka. Aturan pola dapat digunakan untuk menolak input yang tidak sesuai sebelum data diproses lebih lanjut. Validasi pola membantu menjaga konsistensi data, tetapi tidak otomatis membuktikan bahwa data tersebut benar secara bisnis.</p></section>
+<section class="card" id="systems"><div class="section-no">03 · SOFTWARE AND PROTOCOLS</div><h2>Perancangan Sistem dan Protokol</h2><p>Finite State Machine dapat memodelkan sistem yang perilakunya bergantung pada state saat ini dan kejadian yang diterima.</p><div class="grid2"><div class="mini"><h3>Protokol komunikasi</h3><p>Memodelkan tahapan koneksi, autentikasi, pengiriman, dan penutupan koneksi.</p></div><div class="mini"><h3>Antarmuka aplikasi</h3><p>Memodelkan status login, menu, transaksi, atau alur pemesanan.</p></div><div class="mini"><h3>Kontrol perangkat</h3><p>Menggambarkan state perangkat seperti standby, aktif, error, dan pemulihan.</p></div><div class="mini"><h3>Pengujian sistem</h3><p>Membantu menguji transisi state dan menemukan kondisi yang tidak diharapkan.</p></div></div><h3>Contoh alur state pada login</h3><div class="code">LOGGED_OUT --input username/password--> CHECKING
+CHECKING --valid--> LOGGED_IN
+CHECKING --invalid--> LOGGED_OUT / ERROR
+LOGGED_IN --logout--> LOGGED_OUT</div><p>Model seperti ini membantu pengembang memastikan bahwa aksi tertentu hanya dapat dilakukan pada state yang tepat. Contohnya, fitur transaksi tidak boleh dijalankan sebelum pengguna berhasil login.</p></section>
+<section class="card" id="language-data"><div class="section-no">04 · DATA AND LANGUAGE</div><h2>Pemrosesan Bahasa dan Struktur Data</h2><p>Grammar formal membantu menggambarkan struktur kalimat atau instruksi yang memiliki aturan. Dalam pemrosesan bahasa alami, grammar dapat digunakan untuk menganalisis susunan kalimat, mengidentifikasi frasa, dan memeriksa apakah urutan kata sesuai pola tertentu, meskipun sistem modern biasanya menggabungkannya dengan pendekatan statistik dan machine learning.</p><p>Di luar bahasa manusia, struktur bertingkat juga muncul pada JSON, ekspresi matematika, query, dan kode program. Parser dapat menggunakan aturan grammar untuk memastikan tanda kurung, pasangan kurung kurawal, dan susunan elemen tersusun dengan benar.</p><p>Konsep stack pada PDA juga berkaitan dengan proses yang memiliki struktur bertingkat, seperti tanda kurung bersarang dan pemanggilan fungsi.</p></section>
+<section class="card" id="verification"><div class="section-no">05 · SECURITY AND VERIFICATION</div><h2>Verifikasi dan Keamanan Sistem</h2><p>Model automata dapat digunakan untuk memeriksa apakah suatu sistem memenuhi aturan perilaku tertentu. Misalnya, apakah pengguna dapat mencapai halaman yang hanya boleh dibuka setelah login, atau apakah protokol memiliki urutan langkah yang valid. Sistem direpresentasikan sebagai kumpulan state dan transisi, kemudian perilakunya dianalisis untuk mencari urutan yang diperbolehkan maupun kondisi yang tidak semestinya.</p><ul><li>Memeriksa alur autentikasi dan otorisasi.</li><li>Menganalisis state yang tidak dapat dicapai.</li><li>Menguji urutan proses transaksi.</li><li>Mendeteksi transisi yang berpotensi menimbulkan kesalahan.</li></ul></section>
+<section class="card" id="uses-summary"><div class="section-no">06 · SUMMARY</div><h2>Kesimpulan Pemanfaatan</h2><table><thead><tr><th>Konsep</th><th>Pemanfaatan</th><th>Contoh</th></tr></thead><tbody><tr><td>Finite Automata</td><td>Pengenalan pola dan token</td><td>Lexer, validasi pola, regex</td></tr><tr><td>Context-Free Grammar / PDA</td><td>Analisis struktur bersarang</td><td>Parser, sintaks bahasa pemrograman</td></tr><tr><td>Finite State Machine</td><td>Model perilaku sistem</td><td>Protokol, alur login, kontrol aplikasi</td></tr><tr><td>Teori automata lanjutan</td><td>Analisis komputasi dan batas kemampuan</td><td>Verifikasi, kajian kompleksitas dan komputabilitas</td></tr></tbody></table><p>Dengan memahami teori bahasa formal dan automata, pengembang dapat merancang sistem yang lebih terstruktur, memvalidasi input, memproses bahasa pemrograman, serta menganalisis perilaku sistem secara sistematis.</p></section>
+</main>
+</section>
 </div>
-<footer>Context-Sensitive Grammar & Linear Bounded Automata · Learning Website</footer>
+</div>
+<footer>Formal Language & Automata Theory · Damai Satrio · D121251100</footer>
 <script>
+function showPage(pageId, button){
+ document.querySelectorAll('.page-panel').forEach(panel=>panel.classList.remove('active'));
+ const target=document.getElementById(pageId);
+ if(target) target.classList.add('active');
+ document.querySelectorAll('nav .page-link').forEach(link=>link.classList.remove('active'));
+ if(button) button.classList.add('active');
+ document.querySelectorAll('.subnav-group').forEach(group=>{
+  group.hidden = group.dataset.subnav !== pageId;
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function testPDA(){
+ const value=document.getElementById('pdaInput').value.trim();
+ const output=document.getElementById('pdaResult');
+ const valid=/^a+b+$/.test(value);
+ if(!valid){output.textContent='Ditolak: format harus berupa satu atau lebih a, diikuti satu atau lebih b.';return;}
+ let i=0; while(value[i]==='a') i++;
+ const countA=i, countB=value.length-i;
+ if(countA===countB){output.textContent=`Diterima: ${countA} simbol a dipasangkan dengan ${countB} simbol b. Stack kembali ke simbol awal.`;}
+ else{output.textContent=`Ditolak: jumlah a (${countA}) tidak sama dengan jumlah b (${countB}). Masih ada penanda stack yang tidak cocok.`;}
+}
 function applyRule(){
  const input=document.getElementById('sourceString').value.trim();
  const output=document.getElementById('ruleResult');
